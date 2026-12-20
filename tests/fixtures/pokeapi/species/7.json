@@ -1,0 +1,16 @@
+{
+  "id": 7,
+  "name": "squirtle",
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/3/"
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "squirtle",
+        "url": "https://pokeapi.co/api/v2/pokemon/7/"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pokédex Simulator</title>
+  <link rel="stylesheet" href="/static/simulator.css">
+  <script src="/static/simulator.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="device">
+      <div class="housing-label">Pokédex <span>Simulator</span></div>
+      <div class="bezel">
+        <div class="screen">
+          <section id="lcd" aria-labelledby="screen-title">
+            <h1 id="screen-title">Starting Pokédex</h1>
+            <div id="screen-body"><noscript>This simulator needs JavaScript.</noscript></div>
+            <div id="status" role="status"></div>
+            <footer id="screen-footer">A Select&nbsp;&nbsp;B Back</footer>
+          </section>
+        </div>
+      </div>
+      <div class="controls" aria-label="Handheld controls" role="group">
+        <div class="d-pad" role="group" aria-label="Direction pad">
+          <button type="button" data-key="up" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+          <button type="button" data-key="left" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+          <span class="pivot" aria-hidden="true"></span>
+          <button type="button" data-key="right" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+          <button type="button" data-key="down" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+        </div>
+        <div class="actions">
+          <button type="button" class="action" data-key="b" aria-label="B — Back">B</button>
+          <button type="button" class="action" data-key="a" aria-label="A — Select">A</button>
+        </div>
+      </div>
+    </div>
+    <p class="keyboard"><span><kbd>Arrow keys</kbd> Move</span><span><kbd>Enter</kbd> A</span><span><kbd>Esc</kbd> B</span></p>
+    <div id="cursor-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </main>
+</body>
+</html>

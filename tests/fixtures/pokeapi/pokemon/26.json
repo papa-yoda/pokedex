@@ -1,0 +1,56 @@
+{
+  "id": 26,
+  "name": "raichu",
+  "height": 8,
+  "weight": 300,
+  "types": [
+    {
+      "slot": 1,
+      "type": {
+        "name": "electric"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "base_stat": 60,
+      "stat": {
+        "name": "hp"
+      }
+    },
+    {
+      "base_stat": 90,
+      "stat": {
+        "name": "attack"
+      }
+    },
+    {
+      "base_stat": 55,
+      "stat": {
+        "name": "defense"
+      }
+    },
+    {
+      "base_stat": 90,
+      "stat": {
+        "name": "special-attack"
+      }
+    },
+    {
+      "base_stat": 80,
+      "stat": {
+        "name": "special-defense"
+      }
+    },
+    {
+      "base_stat": 110,
+      "stat": {
+        "name": "speed"
+      }
+    }
+  ],
+  "species": {
+    "name": "raichu",
+    "url": "https://pokeapi.co/api/v2/pokemon-species/26/"
+  }
+}

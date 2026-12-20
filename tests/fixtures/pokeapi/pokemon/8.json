@@ -1,0 +1,56 @@
+{
+  "id": 8,
+  "name": "wartortle",
+  "height": 10,
+  "weight": 225,
+  "types": [
+    {
+      "slot": 1,
+      "type": {
+        "name": "water"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "base_stat": 59,
+      "stat": {
+        "name": "hp"
+      }
+    },
+    {
+      "base_stat": 63,
+      "stat": {
+        "name": "attack"
+      }
+    },
+    {
+      "base_stat": 80,
+      "stat": {
+        "name": "defense"
+      }
+    },
+    {
+      "base_stat": 65,
+      "stat": {
+        "name": "special-attack"
+      }
+    },
+    {
+      "base_stat": 80,
+      "stat": {
+        "name": "special-defense"
+      }
+    },
+    {
+      "base_stat": 58,
+      "stat": {
+        "name": "speed"
+      }
+    }
+  ],
+  "species": {
+    "name": "wartortle",
+    "url": "https://pokeapi.co/api/v2/pokemon-species/8/"
+  }
+}

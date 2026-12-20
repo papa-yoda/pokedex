@@ -1,0 +1,26 @@
+{
+  "id": 10,
+  "chain": {
+    "species": {
+      "name": "pichu",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/172/"
+    },
+    "evolves_to": [
+      {
+        "species": {
+          "name": "pikachu",
+          "url": "https://pokeapi.co/api/v2/pokemon-species/25/"
+        },
+        "evolves_to": [
+          {
+            "species": {
+              "name": "raichu",
+              "url": "https://pokeapi.co/api/v2/pokemon-species/26/"
+            },
+            "evolves_to": []
+          }
+        ]
+      }
+    ]
+  }
+}

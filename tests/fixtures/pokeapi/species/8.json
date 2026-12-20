@@ -1,0 +1,16 @@
+{
+  "id": 8,
+  "name": "wartortle",
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/3/"
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "wartortle",
+        "url": "https://pokeapi.co/api/v2/pokemon/8/"
+      }
+    }
+  ]
+}

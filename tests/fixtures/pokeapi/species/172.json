@@ -1,0 +1,16 @@
+{
+  "id": 172,
+  "name": "pichu",
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/10/"
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "pichu",
+        "url": "https://pokeapi.co/api/v2/pokemon/172/"
+      }
+    }
+  ]
+}

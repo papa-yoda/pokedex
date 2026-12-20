@@ -1,0 +1,56 @@
+{
+  "id": 7,
+  "name": "squirtle",
+  "height": 5,
+  "weight": 90,
+  "types": [
+    {
+      "slot": 1,
+      "type": {
+        "name": "water"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "base_stat": 44,
+      "stat": {
+        "name": "hp"
+      }
+    },
+    {
+      "base_stat": 48,
+      "stat": {
+        "name": "attack"
+      }
+    },
+    {
+      "base_stat": 65,
+      "stat": {
+        "name": "defense"
+      }
+    },
+    {
+      "base_stat": 50,
+      "stat": {
+        "name": "special-attack"
+      }
+    },
+    {
+      "base_stat": 64,
+      "stat": {
+        "name": "special-defense"
+      }
+    },
+    {
+      "base_stat": 43,
+      "stat": {
+        "name": "speed"
+      }
+    }
+  ],
+  "species": {
+    "name": "squirtle",
+    "url": "https://pokeapi.co/api/v2/pokemon-species/7/"
+  }
+}

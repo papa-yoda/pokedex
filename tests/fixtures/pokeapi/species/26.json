@@ -1,0 +1,23 @@
+{
+  "id": 26,
+  "name": "raichu",
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/10/"
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "raichu",
+        "url": "https://pokeapi.co/api/v2/pokemon/26/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "raichu-alola",
+        "url": "https://pokeapi.co/api/v2/pokemon/10100/"
+      }
+    }
+  ]
+}

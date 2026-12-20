@@ -1,0 +1,337 @@
+:root {
+  color-scheme: light;
+  color: #312d29;
+  background: #eae3d6;
+  font-family: system-ui, sans-serif;
+  --ink: #142617;
+  /* Colour LCD: light paper surface with dark ink (not the old green LCD). */
+  --lcd: #f5f1e6;
+  --shell: #f4ead6;
+  --button: #292725;
+  /* Standard 18-type colours. Fire, water and psychic are darkened a step
+     from the common reference values so chip text keeps >= 4.5:1 contrast. */
+  --type-normal: #9FA19F;
+  --type-fire: #DC2623;
+  --type-water: #2374D8;
+  --type-electric: #FAC000;
+  --type-grass: #3FA129;
+  --type-ice: #3DCEF3;
+  --type-fighting: #FF8000;
+  --type-poison: #9141CB;
+  --type-ground: #915121;
+  --type-flying: #81B9EF;
+  --type-psychic: #C43C7E;
+  --type-bug: #91A119;
+  --type-rock: #AFA981;
+  --type-ghost: #704170;
+  --type-dragon: #5060E1;
+  --type-dark: #624D4E;
+  --type-steel: #60A1B8;
+  --type-fairy: #EF70EF;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-block-size: 100svh; display: grid; place-items: center; padding: 20px 12px; }
+main { inline-size: min(100%, 400px); }
+
+.device {
+  background: var(--shell);
+  border: 1px solid #a99b87;
+  border-radius: 23px 23px 56px 23px;
+  box-shadow: inset 0 2px #fff7e5, inset 0 -5px #d5c6ab, 0 13px 28px #392d2129;
+  padding: 20px clamp(12px, 4vw, 23px) 24px;
+}
+
+.housing-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 3px 8px;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -.025em;
+}
+.housing-label span { color: #655142; font-size: .6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
+
+.bezel {
+  background: #333230;
+  border: 1px solid #282725;
+  border-radius: 13px 13px 26px 13px;
+  padding: 12px clamp(9px, 3vw, 14px) 16px;
+  box-shadow: inset 0 2px #4e4b47;
+}
+
+.screen {
+  inline-size: min(100%, 320px);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+#lcd {
+  /* One logical pixel is 1/160 of the available screen width. */
+  --px: .625cqw;
+  aspect-ratio: 160 / 144;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: calc(3 * var(--px));
+  padding: calc(7 * var(--px)) calc(8 * var(--px)) calc(5 * var(--px));
+  border-radius: 3px;
+  box-shadow: inset 0 2px 5px #14261740;
+  color: var(--ink);
+  background: var(--lcd);
+  font: 500 calc(9 * var(--px)) / 1.18 ui-monospace, "Courier New", monospace;
+  overflow-wrap: anywhere;
+}
+
+#lcd h1 { margin: 0; font-size: calc(11 * var(--px)); line-height: 1.1; }
+#lcd p { margin: 0; }
+#lcd footer {
+  border-block-start: 1px solid var(--ink);
+  padding-block-start: calc(3 * var(--px));
+  font-size: calc(8 * var(--px));
+  white-space: pre;
+}
+#lcd ::selection { color: var(--lcd); background: var(--ink); }
+#status { font-size: calc(8 * var(--px)); font-weight: 700; }
+#status:empty { position: absolute; }
+.picker { display: grid; gap: calc(1 * var(--px)); }
+.picker-row { display: flex; gap: calc(1 * var(--px)); }
+#lcd .picker-value {
+  margin-block-end: calc(4 * var(--px));
+  min-block-size: calc(13 * var(--px));
+  border-block-end: 1px solid var(--ink);
+  white-space: pre;
+}
+.choice { position: relative; padding-inline-start: calc(10 * var(--px)); }
+.picker-row .choice {
+  flex: 1;
+  min-block-size: calc(11 * var(--px));
+  padding-inline-start: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(7.4 * var(--px));
+}
+.choice[data-selected="true"] { background: var(--ink); color: var(--lcd); }
+.choice[data-selected="true"]::before { content: ">" / ""; position: absolute; inset-inline-start: calc(2 * var(--px)); }
+.picker-row .choice[data-selected="true"]::before { font-size: calc(4.5 * var(--px)); inset-inline-start: 0; }
+.tabs { display: flex; gap: calc(4 * var(--px)); margin-block-end: calc(3 * var(--px)); }
+.tabs .choice { padding-inline-start: 0; font-size: calc(8 * var(--px)); }
+.tabs .choice[data-active="true"] { background: var(--ink); color: var(--lcd); }
+
+/* Type chips: coloured background plus a single-glyph icon and the type
+   name, so a type is never conveyed by colour alone. --chip-ink is picked
+   per type to keep text contrast >= 4.5:1 against the chip background. */
+.type-chips { display: flex; flex-wrap: wrap; gap: calc(1.5 * var(--px)); justify-content: center; }
+.type-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(1 * var(--px));
+  padding: calc(.75 * var(--px)) calc(1.5 * var(--px));
+  border: 1px solid var(--ink);
+  border-radius: calc(2 * var(--px));
+  background: var(--chip-bg, var(--lcd));
+  color: var(--chip-ink, var(--ink));
+  font-size: calc(6.5 * var(--px));
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+/* The glyph is a CSS mask so it inherits the chip ink (currentColor does not
+   cross an <img> boundary); --icon-url is set per type from the SVG file. */
+.type-icon {
+  inline-size: calc(7 * var(--px));
+  block-size: calc(7 * var(--px));
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-url) center / contain no-repeat;
+  mask: var(--icon-url) center / contain no-repeat;
+}
+.type-chip[data-type="normal"] { --chip-bg: var(--type-normal); }
+.type-chip[data-type="fire"] { --chip-bg: var(--type-fire); --chip-ink: #fff; }
+.type-chip[data-type="water"] { --chip-bg: var(--type-water); --chip-ink: #fff; }
+.type-chip[data-type="electric"] { --chip-bg: var(--type-electric); }
+.type-chip[data-type="grass"] { --chip-bg: var(--type-grass); }
+.type-chip[data-type="ice"] { --chip-bg: var(--type-ice); }
+.type-chip[data-type="fighting"] { --chip-bg: var(--type-fighting); }
+.type-chip[data-type="poison"] { --chip-bg: var(--type-poison); --chip-ink: #fff; }
+.type-chip[data-type="ground"] { --chip-bg: var(--type-ground); --chip-ink: #fff; }
+.type-chip[data-type="flying"] { --chip-bg: var(--type-flying); }
+.type-chip[data-type="psychic"] { --chip-bg: var(--type-psychic); --chip-ink: #fff; }
+.type-chip[data-type="bug"] { --chip-bg: var(--type-bug); }
+.type-chip[data-type="rock"] { --chip-bg: var(--type-rock); }
+.type-chip[data-type="ghost"] { --chip-bg: var(--type-ghost); --chip-ink: #fff; }
+.type-chip[data-type="dragon"] { --chip-bg: var(--type-dragon); --chip-ink: #fff; }
+.type-chip[data-type="dark"] { --chip-bg: var(--type-dark); --chip-ink: #fff; }
+.type-chip[data-type="steel"] { --chip-bg: var(--type-steel); }
+.type-chip[data-type="fairy"] { --chip-bg: var(--type-fairy); }
+
+/* The animated sprite is the hero: it owns the flexible row, capped only by
+   the LCD body, while the name, type chips, and stat strip stay compact so
+   the footer row is never crowded. The trainer nickname is not repeated
+   here — the top bar already greets them. */
+.hero {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  justify-items: center;
+  gap: calc(1.5 * var(--px));
+  block-size: 100%;
+  text-align: center;
+}
+.portrait {
+  min-block-size: 0;
+  block-size: 100%;
+  inline-size: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.hero-name { font-weight: 700; }
+.stat-strip { display: flex; gap: calc(3 * var(--px)); inline-size: 100%; }
+.stat-cell {
+  flex: 1;
+  display: grid;
+  grid-template: "label value" auto "bar bar" auto / auto 1fr;
+  column-gap: calc(1 * var(--px));
+  align-items: baseline;
+}
+/* Scoped under .stat-cell: the detail Stats rows reuse .stat-label/.stat-value/
+   .stat-bar on a plain three-column grid, where these named-area placements
+   would spawn implicit tracks and push the label and value off screen. */
+.stat-cell .stat-label { grid-area: label; font-size: calc(6 * var(--px)); letter-spacing: .05em; }
+.stat-cell .stat-value { grid-area: value; justify-self: end; }
+.stat-cell .stat-bar { grid-area: bar; }
+.stat-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-bar {
+  block-size: calc(2.5 * var(--px));
+  border: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--ink) 12%, var(--lcd));
+}
+.stat-fill { display: block; block-size: 100%; background: var(--stat-color, var(--ink)); }
+.stat-fill[data-stat="hp"] { --stat-color: var(--type-grass); }
+.stat-fill[data-stat="attack"] { --stat-color: var(--type-fire); }
+.stat-fill[data-stat="speed"] { --stat-color: var(--type-water); }
+
+/* Detail Overview: sprite box left, facts right; the type chips sit below
+   and wrap to a second line for dual-type species. The sprite box reserves
+   its size while the image loads so nothing shifts. */
+.overview { display: grid; gap: calc(2 * var(--px)); }
+.overview-top { display: flex; gap: calc(4 * var(--px)); align-items: flex-start; }
+.overview-sprite {
+  flex: none;
+  inline-size: calc(56 * var(--px));
+  block-size: calc(48 * var(--px));
+}
+.detail-sprite {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.overview-sprite p { font-size: calc(6 * var(--px)); }
+.overview-facts { flex: 1; min-inline-size: 0; }
+.facts {
+  margin: calc(1 * var(--px)) 0 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: calc(3 * var(--px));
+  align-items: baseline;
+}
+.facts dt { font-size: calc(6 * var(--px)); letter-spacing: .06em; }
+.facts dd { margin: 0; font-weight: 700; }
+.overview-types { display: flex; flex-wrap: wrap; gap: calc(1.5 * var(--px)); align-items: baseline; }
+.overview-types .type-chips { justify-content: flex-start; }
+.types-label, .weak-heading, .family-heading { font-size: calc(6 * var(--px)); letter-spacing: .06em; }
+
+/* Detail Stats: six compact rows — label, right-aligned exact value and a
+   5px outlined bar whose fill is clamp(value/255, 0, 1) of the track. Bars
+   supplement the numbers, so a single ink keeps contrast simple. */
+.stat-rows { display: grid; font-size: calc(8 * var(--px)); }
+.stat-row {
+  display: grid;
+  grid-template-columns: 8ch 3ch 1fr;
+  align-items: center;
+  column-gap: calc(2 * var(--px));
+}
+.stat-row .stat-value { text-align: end; }
+.stat-row .stat-bar { block-size: calc(5 * var(--px)); background: var(--lcd); }
+.stat-row .stat-fill { background: #1e7057; }
+.weak-heading, .family-heading { margin-block: calc(1 * var(--px)) 0; }
+.weak-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(2 * var(--px));
+  font-size: calc(8 * var(--px));
+}
+.weak-list .choice { padding-inline-start: calc(8 * var(--px)); }
+.weak-list .choice[data-selected="true"]::before { inset-inline-start: calc(1 * var(--px)); }
+
+/* Detail Evolution and Forms rows reuse the search-result row look:
+   full-width sprite rows, the cursor inverts the row. */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows .choice {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--px));
+  padding-block: calc(2 * var(--px));
+}
+.result-sprite {
+  flex: none;
+  inline-size: calc(12 * var(--px));
+  block-size: calc(11 * var(--px));
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.favorite { margin-block: calc(7 * var(--px)) calc(9 * var(--px)); }
+.favorite dt { font-size: calc(8 * var(--px)); letter-spacing: .08em; }
+.favorite dd { margin: calc(2 * var(--px)) 0 0; font-weight: 700; }
+.dex-number { font-variant-numeric: tabular-nums; }
+
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 19px 2px 0; }
+.d-pad { display: grid; grid-template: repeat(3, 44px) / repeat(3, 44px); }
+.controls button {
+  appearance: none;
+  color: #fff5df;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.controls button:focus-visible { outline: 3px solid #0d6444; outline-offset: 3px; z-index: 1; }
+.d-pad button, .pivot { display: grid; place-items: center; background: var(--button); }
+.d-pad svg { inline-size: 23px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.d-pad [data-key="up"] { grid-area: 1 / 2; border-radius: 8px 8px 0 0; }
+.d-pad [data-key="left"] { grid-area: 2 / 1; border-radius: 8px 0 0 8px; }
+.pivot { grid-area: 2 / 2; }
+.pivot::before { content: ""; inline-size: 55%; aspect-ratio: 1; border: 1px solid #665f57; border-radius: 50%; }
+.d-pad [data-key="right"] { grid-area: 2 / 3; border-radius: 0 8px 8px 0; }
+.d-pad [data-key="down"] { grid-area: 3 / 2; border-radius: 0 0 8px 8px; }
+.d-pad [data-key="left"] svg { rotate: -90deg; }
+.d-pad [data-key="right"] svg { rotate: 90deg; }
+.d-pad [data-key="down"] svg { rotate: 180deg; }
+.d-pad button:hover { background: #433b35; }
+.d-pad button:active { background: #564b42; }
+.actions { display: flex; align-items: center; gap: clamp(5px, 2vw, 13px); padding-inline-end: 4px; }
+.controls .action {
+  inline-size: clamp(44px, 14vw, 58px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #9b343c;
+  border: 1px solid #782630;
+  box-shadow: inset 0 -4px #74242c;
+  font: 800 1.15rem system-ui, sans-serif;
+}
+.actions [data-key="b"] { margin-block-start: 29px; }
+.controls .action:hover { background: #aa3843; }
+.controls .action:active { box-shadow: inset 0 2px 3px #74242c; }
+.keyboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 12px; margin: 16px 0 0; font-size: .75rem; }
+.keyboard span { white-space: nowrap; }
+kbd { font: 650 .72rem ui-monospace, monospace; border: 1px solid #a99b87; border-radius: 4px; padding: 2px 4px; }
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

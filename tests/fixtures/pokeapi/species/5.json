@@ -1,0 +1,16 @@
+{
+  "id": 5,
+  "name": "charmeleon",
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/2/"
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "charmeleon",
+        "url": "https://pokeapi.co/api/v2/pokemon/5/"
+      }
+    }
+  ]
+}
